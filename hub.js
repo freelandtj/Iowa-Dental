@@ -95,10 +95,10 @@ function flashcards(items,p){if(!items.length){add(p,'p','No questions available
 function installHelp(p){add(p,'p','To install on a phone: open this site in Safari and choose Share → Add to Home Screen, or in Chrome use the menu → Add to Home screen / Install app. Availability varies by browser.','muted')}
 // Accumulate only active, visible practice-set time; never count time between visits.
 let practiceVisible=false,timedState=null,timerAnchor=null;
-function checkpointPracticeTimer(){if(timerAnchor===null||!timedState)return;let now=performance.now();timedState.elapsedMs=(timedState.elapsedMs||0)+Math.max(0,now-timerAnchor);timerAnchor=now;if(timedState===state&&active)save()}
+function checkpointPracticeTimer(){if(timerAnchor===null||!timedState)return;let now=window.performance.now();timedState.elapsedMs=(timedState.elapsedMs||0)+Math.max(0,now-timerAnchor);timerAnchor=now;if(timedState===state&&active)save()}
 function pausePracticeTimer(){checkpointPracticeTimer();timerAnchor=null;timedState=null}
 function leavePracticeTimer(){pausePracticeTimer();practiceVisible=false;if(clock){clearInterval(clock);clock=null}}
-function syncPracticeTimer(){if(timedState&&timedState!==state){timerAnchor=null;timedState=null}if(!practiceVisible||!active||!state||state.done||document.hidden||!document.hasFocus()){pausePracticeTimer();return}if(timerAnchor===null){timedState=state;timerAnchor=performance.now()}}
+function syncPracticeTimer(){if(timedState&&timedState!==state){timerAnchor=null;timedState=null}if(!practiceVisible||!active||!state||state.done||document.hidden||!document.hasFocus()){pausePracticeTimer();return}if(timerAnchor===null){timedState=state;timerAnchor=window.performance.now()}}
 document.addEventListener('visibilitychange',syncPracticeTimer);
 window.addEventListener('blur',pausePracticeTimer);
 window.addEventListener('focus',syncPracticeTimer);
