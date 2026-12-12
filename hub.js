@@ -1,6 +1,6 @@
 
 'use strict';
-const root=document.querySelector('#app'),side=document.querySelector('#side'),prefix='bmb-review-v1:',key='dental-hub-v2:',COURSES=['Biochemistry','Physiology','Operative','Occlusion'],ICONS=['⚗','♥','✦','◇'],COLORS=['#8b5cf6','#ef4444','#3b82f6','#14b8a6'],EXAM_COURSES={};
+const root=document.querySelector('#app'),side=document.querySelector('#side'),prefix='bmb-review-v1:',key='dental-hub-v2:',COURSES=['Biochemistry','Physiology','Operative','Occlusion','EBD'],ICONS=['⚗','♥','✦','◇','▤'],COLORS=['#8b5cf6','#ef4444','#3b82f6','#14b8a6','#d97706'],EXAM_COURSES={};
 const names=Object.keys(BANK), courseOf=n=>EXAM_COURSES[n]||'Biochemistry', all=names.flatMap(n=>BANK[n].map((q,i)=>({n,i,q,id:n+'::'+i,course:courseOf(n)})));
 function read(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}
 function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{document.querySelector('footer').textContent='Browser storage unavailable: progress may not be saved.'}}
